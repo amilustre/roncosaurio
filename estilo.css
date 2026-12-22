@@ -1,0 +1,51 @@
+@font-face { font-family: Gorda; src: url(Poppins-ExtraBold.ttf); font-display: swap; }
+:root { --noche: #0b0f3a; --papel: #141a56; --crema: #ffe6bf; --texto: #e4e6ff; --suave: #b4baf0; --coral: #ff7352; --menta: #7fe3c4; color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--noche); color: var(--texto); font: 1.125rem/1.6 system-ui, sans-serif; overflow-wrap: break-word; }
+h1, h2, h3, .boton { font-family: Gorda, system-ui, sans-serif; line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2.5rem, 6.2vw, 4.75rem); color: #fff8ee; }
+h1 b { color: #ff8a6b; font-weight: inherit; display: block; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 2.75rem); color: var(--crema); }
+h3 { font-size: 1.3rem; color: var(--crema); line-height: 1.25; }
+a { color: var(--menta); text-underline-offset: .2em; }
+:focus-visible { outline: 3px solid var(--menta); outline-offset: 3px; border-radius: 6px; }
+.boton { display: inline-block; background: var(--coral); color: #2a0b05; padding: 1.05rem 1.7rem; border-radius: 1.1rem; text-decoration: none; font-size: 1.15rem; }
+.boton:hover { background: #ff8a6b; }
+.ancho { width: min(70rem, 100% - 2.5rem); margin-inline: auto; }
+.portada { min-height: min(100svh, 62rem); display: grid; align-items: center; background: linear-gradient(90deg, #0b0f3af2 0, #0b0f3ab8 34%, #0b0f3a00 60%), linear-gradient(0deg, #0b0f3a 0, #0b0f3a00 22%), url(portada.jpg) 70% 40% / cover; }
+.portada .texto { max-width: 33rem; padding: 3rem 0 5rem; }
+.portada img { width: min(17rem, 70vw); height: auto; display: block; margin-bottom: 2.5rem; }
+.portada p { max-width: 26rem; margin: 1.4rem 0 2rem; font-size: 1.25rem; }
+.portada small { display: block; margin-top: 1rem; color: var(--suave); font-size: 1rem; }
+section { padding: clamp(3.5rem, 8vw, 6.5rem) 0; }
+.pasos { list-style: none; padding: 0; margin-top: 2.5rem; counter-reset: p; display: grid; gap: 2.2rem; max-width: 46rem; }
+.pasos li { counter-increment: p; display: grid; grid-template-columns: 3.4rem 1fr; gap: 1.2rem; }
+.pasos li::before { content: counter(p); font: 1.5rem/3.4rem Gorda; height: 3.4rem; text-align: center; background: var(--crema); color: var(--noche); border-radius: 1.1rem; }
+.pasos p { margin: .35rem 0 .9rem; }
+.pasos a:not(.boton) { font-weight: 600; }
+.fila { display: grid; grid-template-columns: 1fr minmax(0, 19rem); gap: clamp(2rem, 7vw, 6rem); align-items: center; }
+.fila + .fila { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.fila:nth-of-type(even) { grid-template-columns: minmax(0, 19rem) 1fr; }
+.fila:nth-of-type(even) img { order: -1; }
+.fila img { width: 100%; height: auto; display: block; border-radius: 2.2rem; border: .5rem solid #05061c; box-shadow: 0 0 0 2px #4b52b8; }
+.fila p { margin-top: 1rem; max-width: 32rem; font-size: 1.2rem; }
+.papel { background: var(--papel); }
+.dudas { display: grid; gap: 2rem 4rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); margin-top: 2.5rem; }
+.dudas p { margin-top: .5rem; }
+footer { padding: 2.5rem 0 3.5rem; color: var(--suave); }
+footer .ancho { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
+.carta { max-width: 44rem; padding: 3rem 0 4rem; }
+.carta h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); margin: 2.2rem 0 .6rem; }
+.carta h2 { font-size: 1.5rem; margin: 2.6rem 0 .7rem; }
+.carta p, .carta ul { margin-top: .8rem; }
+.carta li + li { margin-top: .45rem; }
+.carta .logo { width: 12rem; height: auto; display: block; }
+@media (max-width: 760px) {
+  .portada { min-height: 0; align-items: end; padding-top: 74vw; background: linear-gradient(0deg, #0b0f3a 8%, #0b0f3a00 100%) 0 52vw / 100% 33vw no-repeat, url(portada.jpg) 76% 0 / auto 84vw no-repeat, var(--noche); }
+  .portada .texto { padding: 1rem 0 2.5rem; }
+  .portada img { margin-bottom: 1.4rem; }
+  .fila, .fila:nth-of-type(even) { grid-template-columns: 1fr; }
+  .fila img, .fila:nth-of-type(even) img { order: 0; max-width: 17rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
